@@ -1,0 +1,55 @@
+# minerouter-app
+
+App móvel (NativePHP/Laravel) para acessar o minerouter pelo celular. Conecta no servidor
+remoto do minerouter (`minerouter remote`, MCP over HTTP) e mostra os aparelhos da rede.
+
+## Como funciona
+
+```
+Celular (este app) ──HTTPS/túnel──▶ Computador rodando `minerouter remote` ──▶ roteador/rede
+```
+
+O app fala o protocolo MCP (streamable HTTP) com o servidor, autenticando por
+`Authorization: Bearer <token>`. O transporte criptografado fica por conta de um túnel
+(Tailscale/WireGuard), conforme `workspace/10-acesso-remoto.md` do minerouter.
+
+## Configuração
+
+No `.env` do app:
+
+```env
+MINEROUTER_URL=http://100.101.102.103:4000   # a interface do túnel
+MINEROUTER_TOKEN=seu-token                    # gerado por `minerouter remote`
+```
+
+Nunca exponha a porta do minerouter direto na internet: o alvo deve estar dentro do túnel.
+
+## Rodar
+
+Sem Android Studio, dá para rodar no aparelho via **Jump** (build na nuvem + QR code):
+
+```bash
+composer install
+php artisan native:jump
+```
+
+Com Android Studio configurado (ver [Environment Setup](https://nativephp.com/docs/mobile/4/getting-started/environment-setup)):
+
+```bash
+composer install
+php artisan native:install
+php artisan native:run
+```
+
+## Estrutura
+
+- `app/Services/McpClient.php` — cliente MCP (initialize + tools/call) sobre HTTP.
+- `app/NativeComponents/Home.php` — tela de aparelhos.
+- `resources/views/native/home.blade.php` — UI (componentes EDGE).
+- `config/minerouter.php` — URL e token (vêm do `.env`).
+
+## Status
+
+Primeira versão: lista os aparelhos (`list_devices`). Próximos passos: tela de configuração
+no próprio app (em vez de `.env`), armazenamento do token via SecureStorage, ações
+(bloquear, ping) e as demais ferramentas do minerouter.
