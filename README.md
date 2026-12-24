@@ -1,5 +1,7 @@
 # minerouter-app
 
+![minerouter](docs/logo.png)
+
 App móvel (NativePHP/Laravel) para acessar o minerouter pelo celular. Conecta no servidor
 remoto do minerouter (`minerouter remote`, MCP over HTTP) e mostra os aparelhos da rede.
 
@@ -18,7 +20,7 @@ O app fala o protocolo MCP (streamable HTTP) com o servidor, autenticando por
 O jeito mais fácil é escanear o **QR code** que o minerouter imprime:
 
 ```bash
-minerouter remote --bind 100.101.102.103:4000   # imprime um QR de conexão
+minerouter remote   # já detecta o IP da rede e imprime um QR de conexão
 ```
 
 No app, toque em "Escaneie o QR do minerouter". A URL e o token são salvos no SecureStorage
