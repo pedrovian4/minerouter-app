@@ -10,7 +10,24 @@
         Aparelhos na rede
     </text>
 
-    @if ($error !== null)
+    <row
+        ref="scan"
+        a11y-label="Escanear QR"
+        a11y-hint="Abre a câmera para ler o QR de conexão"
+        class="mb-4 w-full items-center gap-3 rounded-lg border border-theme-outline bg-theme-surface px-4 py-[14]"
+        @press="scanQr"
+    >
+        <icon name="qrcode" class="text-theme-on-surface" :size="20" />
+        <text class="flex-1 text-sm text-theme-on-surface">
+            Escaneie o QR do minerouter
+        </text>
+    </row>
+
+    @if (! $configured)
+        <text ref="empty" class="text-sm text-theme-on-surface-variant">
+            Sem conexão configurada. Escaneie o QR do servidor (minerouter remote).
+        </text>
+    @elseif ($error !== null)
         <text ref="error" class="text-sm text-theme-error">
             {{ $error }}
         </text>

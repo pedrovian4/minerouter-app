@@ -15,7 +15,16 @@ O app fala o protocolo MCP (streamable HTTP) com o servidor, autenticando por
 
 ## Configuração
 
-No `.env` do app:
+O jeito mais fácil é escanear o **QR code** que o minerouter imprime:
+
+```bash
+minerouter remote --bind 100.101.102.103:4000   # imprime um QR de conexão
+```
+
+No app, toque em "Escaneie o QR do minerouter". A URL e o token são salvos no SecureStorage
+do aparelho, sem digitar nada e sem `.env`.
+
+Também dá para configurar pelo `.env` (fallback):
 
 ```env
 MINEROUTER_URL=http://100.101.102.103:4000   # a interface do túnel
@@ -50,6 +59,5 @@ php artisan native:run
 
 ## Status
 
-Primeira versão: lista os aparelhos (`list_devices`). Próximos passos: tela de configuração
-no próprio app (em vez de `.env`), armazenamento do token via SecureStorage, ações
-(bloquear, ping) e as demais ferramentas do minerouter.
+- Lista os aparelhos (`list_devices`) e configura a conexão escaneando o QR (sem `.env`).
+- Próximos passos: ações (bloquear, ping), filtro/busca, e as demais ferramentas do minerouter.
